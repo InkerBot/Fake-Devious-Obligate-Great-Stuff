@@ -265,6 +265,8 @@ export function canPutDeviousPadlock(groupName: AssetGroupItemName, target1: Cha
 }
 
 export function hasKeyToPadlock(groupName: AssetGroupItemName, target1: Character, target2: Character): boolean {
+	// Fake DOGS: the wearer always holds the key to their own locks and may remove them
+	if (target1.MemberNumber === target2.MemberNumber) return true;
 	if (!target1.CanInteract()) return false;
 	if (!target2.IsPlayer() && !target2.DOGS) return false;
 	const settings = getPadlockSettings(target2, groupName);

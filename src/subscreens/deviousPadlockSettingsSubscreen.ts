@@ -134,7 +134,7 @@ export class DeviousPadlockSettingsSubscreen extends BaseSubscreen {
         }
 
         document.querySelectorAll("button").forEach((b) => b.textContent === "Save" && b.classList.toggle("zcDisabled", !this.canEdit()));
-        document.querySelectorAll("button").forEach((b) => b.textContent === "Remove Padlock" && b.classList.toggle("zcDisabled", !this.combinationToUnlock.isCorrect));
+        document.querySelectorAll("button").forEach((b) => b.textContent === "Remove Padlock" && b.classList.toggle("zcDisabled", !this.combinationToUnlock.isCorrect && !this.target.IsPlayer()));
     }
 
     constructor(args: InspectPadlock)
@@ -405,14 +405,15 @@ export class DeviousPadlockSettingsSubscreen extends BaseSubscreen {
                                 x: 400,
                                 y: 450,
                                 padding: 2,
-                                isDisabled: () => !this.combinationToUnlock.isCorrect,
+                                isDisabled: () => !this.combinationToUnlock.isCorrect && !this.target.IsPlayer(),
                                 onClick: async () => {
                                     const confirmation = await dialogsManager.confirm({
                                         message: "Are you sure you want to remove padlock?",
                                     });
                                     if (!confirmation) return;
                                     if (this.target.IsPlayer()) {
-                                        if (this.combinationToUnlock.isCorrect) {
+                                        // Fake DOGS: the wearer may remove their own lock without the combination
+                                        if (this.combinationToUnlock.isCorrect || this.target.IsPlayer()) {
                                             const itemName = smartGetItemName(InventoryGet(Player, this.itemGroupName)!);
                                             delete modStorage.deviousPadlock.itemGroups![this.itemGroupName];
                                             unsyncItemGroups([this.itemGroupName], false);
