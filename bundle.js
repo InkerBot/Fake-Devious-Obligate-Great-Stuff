@@ -28527,7 +28527,7 @@ One of mods you are using is using an old version of SDK. It will work for now b
   ], SyncPadlockMessageDto.prototype, "groupNames", 2);
 
   // src/constants.ts
-  var GITHUB_REPO_URL = "https://github.com/FurryZoi/Devious-Obligate-Great-Stuff";
+  var GITHUB_REPO_URL = "https://github.com/InkerBot/Fake-Devious-Obligate-Great-Stuff";
   var KNOWN_CHEAT_COMMANDS = [
     "/release",
     "/totalrelease",
